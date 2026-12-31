@@ -1,10 +1,9 @@
 <div align="center">
   <h1>Research-Driven Engineering Framework</h1>
   <p><strong>Traceable engineering from vision and research through implementation, validation, and release.</strong></p>
-  <p>
-    [![skills.sh](https://skills.sh/b/justinedevs/rdef)](https://skills.sh/justinedevs/rdef)
-  </p>
 </div>
+
+[![skills.sh](https://skills.sh/b/justinedevs/rdef)](https://skills.sh/justinedevs/rdef)
 
 A portable framework for traceable software and systems work. It combines AI-agent procedures with durable human-readable records, scoped evidence, and explicit authority boundaries.
 
