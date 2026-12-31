@@ -1,0 +1,20 @@
+id: DEBT-001
+title: "<Tell me which technical debt or risk to track.>"
+record_type: engineering_debt
+status: identified
+provenance: repository
+evidence_class: E1
+created: "<Tell me the date identified.>"
+updated: "<Tell me the latest review date.>"
+owner: "<Tell me who owns remediation.>"
+related_ids: []
+canonical_path: "docs/planning/engineering-debt/DEBT-001-example.md"
+
+observed_condition: "<Tell me what exists and provide a file, test, or incident locator.>"
+impact: "<Tell me who or what is affected and how.>"
+risk_and_uncertainty: "<Tell me why it matters and what is unknown.>"
+options: []
+priority_rationale: "<Tell me why this priority is appropriate.>"
+retirement_criteria: "<Tell me what measurable change proves this debt is retired.>"
+next_action: "<Tell me the next mitigation or investigation.>"
+revision_history: []

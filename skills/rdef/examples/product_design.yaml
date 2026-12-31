@@ -1,0 +1,27 @@
+id: PDR-001
+title: "<Tell me the user need or design decision.>"
+record_type: product_design
+status: draft
+provenance: conversation
+evidence_class: E0
+created: "<Tell me the creation date.>"
+updated: "<Tell me the latest review date.>"
+owner: "<Tell me who owns this design record.>"
+related_ids: []
+canonical_path: "docs/product/design-records/PDR-001-example.md"
+
+users: "<Tell me who uses or is affected by this.>"
+journey: "<Tell me the user goal and current steps.>"
+requirements:
+  - id: REQ-001
+    statement: "<Tell me one testable user requirement.>"
+    source: "<Tell me the evidence or person who provided it.>"
+    acceptance: "<Tell me the observable pass condition.>"
+    priority: "<Tell me its priority and rationale.>"
+accessibility_and_privacy: "<Tell me relevant needs and constraints.>"
+error_and_recovery_states: []
+mvp_exclusions: []
+validation_scenarios: []
+open_questions: []
+next_action: "<Tell me the next design or validation task.>"
+revision_history: []

@@ -127,11 +127,56 @@ def validate_state(path: Path, project_mode: bool) -> int:
     return len(state.get("active_records", state.get("records", [])))
 
 
+def validate_installed_bundle(bundle_root: Path, project: Path | None) -> int:
+    errors: list[str] = []
+    required = (
+        "SKILL.md", "references/standards.md", "templates/record-catalog.md",
+        "examples/traceability.md", "schemas/project-state.schema.json",
+        "schemas/record-index-entry.schema.json", "schemas/record-frontmatter.schema.json",
+        "scripts/validate.py", "scripts/workspace_preflight.py", "tests/test_workspace_preflight.py", "skills.sh.json", "starter/PROJECT-STATE.json",
+        "starter/AGENTS.md", "starter/SECURITY.md", "starter/CONTEXT.md", "starter/ROADMAP.md",
+    )
+    for relative in required:
+        if not (bundle_root / relative).is_file():
+            errors.append(f"Installed bundle is missing {relative}")
+    for directory in ("templates", "examples", "schemas", "skills", "starter"):
+        path = bundle_root / directory
+        if not path.is_dir() or not any(path.iterdir()):
+            errors.append(f"Installed bundle has no {directory}/ contents")
+    if not (bundle_root / "skills.sh.json").is_file():
+        errors.append("Installed bundle is missing registry visibility config")
+    skill_files = sorted((bundle_root / "skills").glob("rdef-*/SKILL.md"))
+    if len(skill_files) != 14:
+        errors.append(f"Installed bundle must include 14 specialist references, found {len(skill_files)}")
+    if not (bundle_root / "tests/test_workspace_preflight.py").is_file():
+        errors.append("Installed bundle is missing workspace preflight tests")
+    for schema in (bundle_root / "schemas").glob("*.json"):
+        try:
+            json.loads(schema.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"Invalid installed schema {schema}: {exc}")
+    state_path = project / "PROJECT-STATE.json" if project else bundle_root / "starter/PROJECT-STATE.json"
+    try:
+        active_count = validate_state(state_path, bool(project))
+    except (ValueError, OSError) as exc:
+        errors.append(str(exc))
+        active_count = 0
+    if errors:
+        for error in errors:
+            print(f"FAIL: {error}", file=sys.stderr)
+        return 1
+    print(f"PASS: installed unified RDEF bundle, {len(skill_files)} internal specialist procedures, schemas, and project state ({active_count} indexed records)")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, help="Project root to validate")
     args = parser.parse_args()
-    package_root = Path(__file__).resolve().parents[1]
+    script_root = Path(__file__).resolve().parents[1]
+    if (script_root / "SKILL.md").is_file() and (script_root / "references/standards.md").is_file():
+        return validate_installed_bundle(script_root, args.project)
+    package_root = script_root
     errors: list[str] = []
     skills = sorted((package_root / "skills").glob("*/SKILL.md"))
     for skill in skills:
@@ -145,8 +190,50 @@ def main() -> int:
         for reference in re.findall(r"`\.\./\.\./(templates|references)/([^`]+)`", content):
             if not (package_root / reference[0] / reference[1]).is_file():
                 errors.append(f"{skill}: dangling framework reference {reference[0]}/{reference[1]}")
-    if len(skills) != 14:
-        errors.append(f"Expected 14 skill manifests, found {len(skills)}")
+    unified_root = package_root / "skills/rdef"
+    internal_skills = sorted(unified_root.glob("skills/rdef-*/SKILL.md"))
+    if len(skills) != 1 or not skills[0].is_relative_to(unified_root):
+        errors.append(f"Expected one public unified skill, found {len(skills)}")
+    if len(internal_skills) != 14:
+        errors.append(f"Expected 14 internally bundled specialist procedures, found {len(internal_skills)}")
+    config_path = package_root / "skills.sh.json"
+    try:
+        registry_config = json.loads(config_path.read_text(encoding="utf-8"))
+        hidden = set(registry_config.get("hidden", []))
+        specialist_slugs = {p.parent.name for p in internal_skills}
+        if specialist_slugs != hidden:
+            errors.append("skills.sh.json hidden slugs must exactly match the internally bundled specialist procedures")
+        if "rdef" in hidden:
+            errors.append("The unified rdef skill must remain visible")
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"Invalid or missing skills.sh.json: {exc}")
+    unified_required = [
+        "SKILL.md", "references/standards.md", "templates/record-catalog.md",
+        "examples/traceability.md", "schemas/project-state.schema.json",
+        "schemas/record-index-entry.schema.json", "schemas/record-frontmatter.schema.json",
+        "scripts/validate.py", "scripts/workspace_preflight.py", "tests/test_workspace_preflight.py", "starter/PROJECT-STATE.json", "starter/AGENTS.md",
+        "starter/SECURITY.md", "starter/CONTEXT.md", "starter/ROADMAP.md", "skills.sh.json",
+    ]
+    for relative in unified_required:
+        if not (unified_root / relative).is_file():
+            errors.append(f"Unified RDEF skill is missing {relative}")
+    for group in ("templates", "examples", "schemas", "skills", "starter"):
+        group_path = unified_root / group
+        if not group_path.is_dir() or not any(group_path.iterdir()):
+            errors.append(f"Unified RDEF skill has no bundled {group}/ contents")
+    bundle_pairs = [(source, unified_root / source.relative_to(package_root)) for source in (package_root / "references/standards.md", *sorted((package_root / "templates").glob("*.md")), *sorted((package_root / "examples").glob("*")), *sorted((package_root / "schemas").glob("*.json")), package_root / "scripts/validate.py", package_root / "scripts/workspace_preflight.py", package_root / "tests/test_workspace_preflight.py", package_root / "starter/AGENTS.md", package_root / "README.md")]
+    for source in internal_skills:
+        content = source.read_text(encoding="utf-8")
+        name_match = re.match(r"^---\nname: ([a-z0-9-]+)\ndescription: .+\n---\n", content)
+        if not name_match or name_match.group(1) != source.parent.name:
+            errors.append(f"{source}: invalid internal specialist manifest")
+    bundle_pairs.append((config_path, unified_root / "skills.sh.json"))
+    for source, bundled in bundle_pairs:
+        relative = source.relative_to(package_root)
+        if not bundled.is_file():
+            errors.append(f"Unified RDEF bundle missing canonical file {relative}")
+        elif source.read_bytes() != bundled.read_bytes():
+            errors.append(f"Unified RDEF bundle is out of sync: {relative}")
 
     templates = sorted(p for p in (package_root / "templates").glob("*.md") if p.name != "record-catalog.md")
     for template in templates:
@@ -206,6 +293,17 @@ def main() -> int:
         errors.append(str(exc))
         active_count = 0
 
+    preflight_path = package_root / "scripts/workspace_preflight.py"
+    if not preflight_path.is_file():
+        errors.append("Missing scripts/workspace_preflight.py")
+    if not (package_root / "tests/test_workspace_preflight.py").is_file():
+        errors.append("Missing tests/test_workspace_preflight.py")
+    unified_skill_text = (package_root / "skills/rdef/SKILL.md").read_text(encoding="utf-8")
+    if "Mandatory first-lane workspace preflight" not in unified_skill_text or "read and reuse the existing state and records" not in unified_skill_text:
+        errors.append("Unified RDEF skill must require preflight-first, idempotent workspace use")
+    if "workspace_preflight.py" not in (package_root / "README.md").read_text(encoding="utf-8"):
+        errors.append("README must document the workspace preflight")
+
     example_files = sorted((package_root / "examples").glob("*.yaml"))
     required_examples = {
         "project_state.yaml", "research_record.yaml", "decision_record.yaml",
@@ -229,7 +327,7 @@ def main() -> int:
         for error in errors:
             print(f"FAIL: {error}", file=sys.stderr)
         return 1
-    print(f"PASS: {len(skills)} skills, {len(templates)} family templates, catalog, {len(example_files)} YAML examples, and project state ({active_count} indexed records)")
+    print(f"PASS: {len(skills)} public unified skill, {len(internal_skills)} internal procedures, {len(templates)} family templates, catalog, {len(example_files)} YAML examples, synchronized bundle, and project state ({active_count} indexed records)")
     return 0
 
 

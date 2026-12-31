@@ -1,0 +1,53 @@
+id: "TR-001"
+title: "<Tell me the research question in a few words.>"
+record_type: research
+status: draft
+evidence_class: E0
+provenance: conversation
+created: "<Tell me the date this record was started.>"
+updated: "<Tell me the date this record was last changed.>"
+related_ids: []
+
+objective: "<Tell me what decision this research should help you make.>"
+
+scope:
+  included:
+    - "<Tell me what you want me to investigate.>"
+  excluded:
+    - "<Tell me what is outside the investigation.>"
+
+questions:
+  - id: RQ-001
+    question: "<Ask one specific question you need answered.>"
+    importance: high
+
+method:
+  search_plan: "<Tell me where and how I should look for reliable answers.>"
+  source_preferences:
+    - "<Name a source type you trust, such as official documentation.>"
+  date_checked: "<Tell me when the sources were reviewed.>"
+
+findings:
+  - claim: "<State one finding in plain language.>"
+    evidence_class: E1
+    source: "<Give me a source title, URL, or file path.>"
+    observation: "<Tell me exactly what the source supports.>"
+    limitation: "<Tell me what this evidence does not establish.>"
+
+alternatives:
+  - option: "<Name an approach you considered.>"
+    tradeoffs: "<Tell me its main benefits and drawbacks.>"
+
+conclusion: "<Tell me what the evidence supports, or say that the answer is still unknown.>"
+limitations:
+  - "<Tell me what remains uncertain.>"
+
+next_action:
+  action: "<Tell me what to investigate or test next.>"
+  owner: "<Tell me who is responsible.>"
+  evidence_needed: "<Tell me what would confirm completion.>"
+
+revision_history:
+  - date: "<Tell me when this change was made.>"
+    actor: "<Tell me who made the change.>"
+    change: "<Tell me what changed and why.>"

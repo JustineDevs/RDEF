@@ -1,0 +1,31 @@
+version: 1
+project: "<Tell me the name of your project.>"
+summary: "<Tell me what you are building and who it is for.>"
+status: draft
+updated: "<Tell me when this state was last reviewed.>"
+
+objectives:
+  - "<Tell me the most important outcome you want.>"
+
+constraints:
+  - "<Tell me a requirement, limit, or rule I must respect.>"
+
+records:
+  - id: "<Give this record a stable ID, such as TR-001.>"
+    type: research
+    title: "<Tell me what this record covers.>"
+    status: draft
+    path: "<Tell me where this record lives.>"
+
+release_gates:
+  - id: "<Give this gate a stable ID, such as RG-001.>"
+    status: HOLD
+    reason: "<Tell me what evidence or decision is still needed.>"
+
+blockers:
+  - "<Tell me what is preventing progress, or use an empty list.>"
+
+next_action:
+  action: "<Tell me the smallest useful next step.>"
+  owner: "<Tell me who will do it.>"
+  evidence_needed: "<Tell me how we will verify it.>"

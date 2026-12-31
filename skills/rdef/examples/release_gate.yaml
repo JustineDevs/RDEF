@@ -1,0 +1,26 @@
+id: RG-001
+title: "<Tell me which change or release boundary this gate controls.>"
+record_type: release_gate
+status: hold
+provenance: repository
+evidence_class: E0
+created: "<Tell me the creation date.>"
+updated: "<Tell me the latest evaluation date.>"
+owner: "<Tell me who coordinates the gate.>"
+related_ids: [R001, QA-001]
+canonical_path: "qualification/release-gates/RG-001-example.md"
+
+scope: "<Tell me the exact revision, artifact, and target environment.>"
+criteria:
+  - criterion: "<Tell me a mandatory observable condition.>"
+    evidence: "<Link current evidence.>"
+    independent_reviewer: "<Tell me who verifies it independently.>"
+    outcome: not_started
+stop_conditions: []
+decision:
+  outcome: HOLD
+  reason: "<Tell me what evidence or approval is missing.>"
+  authorized_approver: "<Tell me who can authorize the release.>"
+  date: "<Tell me when this decision was made.>"
+next_action: "<Tell me the action needed to move the gate forward.>"
+revision_history: []

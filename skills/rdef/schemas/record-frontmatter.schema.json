@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rdef:record-frontmatter.schema.json",
+  "title": "RDEF shared record metadata contract",
+  "type": "object",
+  "required": ["id", "title", "record_type", "status", "provenance", "evidence_class", "created", "updated", "owner", "related_ids", "canonical_path"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Z]+-[A-Z0-9-]+$|^R[0-9]{3,}$"},
+    "title": {"type": "string", "minLength": 1},
+    "record_type": {"enum": ["vision", "hypothesis", "research_question", "technical_research", "market_research", "literature_review", "candidate_evaluation", "source_audit", "architecture_decision", "experiment_protocol", "functional_experiment", "product_design", "minimum_validation", "validation_scenario", "work_package", "engineering_debt", "security_assessment", "implementation_release", "qualification_report", "release_gate", "publication", "continuation_checkpoint", "master_plan"]},
+    "status": {"enum": ["identified", "draft", "proposed", "ready", "in_progress", "implemented", "verified", "qualified", "released", "partial", "blocked", "hold", "failed", "unavailable", "reconstructed", "superseded"]},
+    "provenance": {"enum": ["repository", "external", "historical", "conversation", "reconstructed", "unavailable"]},
+    "evidence_class": {"enum": ["E0", "E1", "E2", "E3", "E4", "E5", "E6"]},
+    "created": {"type": "string", "format": "date"},
+    "updated": {"type": "string", "format": "date"},
+    "owner": {"type": "string"},
+    "related_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "canonical_path": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": true
+}

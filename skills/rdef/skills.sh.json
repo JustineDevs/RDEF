@@ -1,0 +1,20 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "hidden": [
+    "rdef-architecture",
+    "rdef-continuation",
+    "rdef-experiment",
+    "rdef-implementation",
+    "rdef-market-research",
+    "rdef-master-plan",
+    "rdef-orchestrator",
+    "rdef-product-design",
+    "rdef-publication",
+    "rdef-qualification",
+    "rdef-research",
+    "rdef-security",
+    "rdef-source-audit",
+    "rdef-vision"
+  ]
+}

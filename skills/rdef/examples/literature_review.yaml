@@ -1,0 +1,30 @@
+id: LR-001
+title: "<Tell me the topic of the literature review.>"
+record_type: literature_review
+status: draft
+provenance: external
+evidence_class: E0
+created: "<Tell me the creation date.>"
+updated: "<Tell me the latest review date.>"
+owner: "<Tell me who owns this review.>"
+related_ids: []
+canonical_path: "docs/research/literature/LR-001-example.md"
+
+question: "<Tell me the research question.>"
+protocol:
+  sources_searched: []
+  search_terms: []
+  date_range: "<Tell me the publication date range.>"
+  searched_on: "<Tell me when the search was performed.>"
+  inclusion_criteria: []
+  exclusion_criteria: []
+references:
+  - citation: "<Give a verified citation.>"
+    url_or_doi: "<Give the stable source link.>"
+    publication_date: "<Tell me when it was published.>"
+    decision: pending
+    rationale: "<Tell me why it is included or excluded.>"
+synthesis: "<Summarize evidence and conflicting findings only after review.>"
+gaps: []
+next_action: "<Tell me what evidence or review is needed next.>"
+revision_history: []

@@ -1,0 +1,28 @@
+id: FE-001
+title: "<Tell me what behavior was exercised.>"
+record_type: functional_experiment
+status: proposed
+provenance: repository
+evidence_class: E0
+created: "<Tell me the protocol date.>"
+updated: "<Tell me the latest result date.>"
+owner: "<Tell me who ran or owns this experiment.>"
+related_ids: [EXP-001]
+canonical_path: "docs/experiments/functional/FE-001-example.md"
+
+run_identity:
+  source_revision: "<Tell me the exact source revision.>"
+  environment: "<Tell me the test environment.>"
+  input_kind: "<Tell me whether inputs are fixtures, synthetic, mocked, or real.>"
+  command: "<Give the exact command or mark not_run.>"
+results:
+  status: not_run
+  expected: "<Tell me the expected observable result.>"
+  observed: "<Record what happened only after execution.>"
+  exit_status: null
+  artifact: "<Give the log or artifact path.>"
+deviations: []
+validity_limits: []
+conclusion: "<State only what the evidence supports.>"
+next_action: "<Tell me what to do next.>"
+revision_history: []

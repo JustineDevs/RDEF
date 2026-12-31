@@ -1,0 +1,24 @@
+id: PUB-001
+title: "<Tell me the proposed publication or report.>"
+record_type: publication
+status: draft
+provenance: repository
+evidence_class: E0
+created: "<Tell me the creation date.>"
+updated: "<Tell me the latest review date.>"
+owner: "<Tell me who owns the publication.>"
+related_ids: []
+canonical_path: "docs/publications/PUB-001-example.md"
+
+audience: "<Tell me who the publication is for.>"
+venue_and_status: "<Tell me the intended venue and actual review status.>"
+claims:
+  - statement: "<Tell me one material claim.>"
+    evidence_record: "<Link the record and evidence class that support it.>"
+    limitation: "<Tell me what the claim does not establish.>"
+citations: []
+reproducibility_artifacts: []
+ethics_privacy_and_license_review: "<Tell me what review is required and its status.>"
+publication_approval: pending
+next_action: "<Tell me what must be verified before publication.>"
+revision_history: []

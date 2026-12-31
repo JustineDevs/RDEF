@@ -1,0 +1,25 @@
+id: STATE-001
+title: "<Tell me what continuation point this checkpoint records.>"
+record_type: continuation_checkpoint
+status: draft
+provenance: repository
+evidence_class: E1
+created: "<Tell me the date of this checkpoint.>"
+updated: "<Tell me the latest review date.>"
+owner: "<Tell me who owns continuation.>"
+related_ids: []
+canonical_path: "docs/state/STATE-001-example.md"
+
+state_revision: "<Tell me the source revision or state update date.>"
+last_verified:
+  result: "<Tell me the last result confirmed by a tool or reviewer.>"
+  evidence: "<Link to the exact evidence.>"
+ready_work: []
+blockers: []
+required_approvals: []
+next_action:
+  action: "<Tell me the next concrete action.>"
+  owner: "<Tell me who must take it.>"
+  evidence_needed: "<Tell me what check will verify it.>"
+stop_conditions: []
+revision_history: []

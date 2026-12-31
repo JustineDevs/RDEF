@@ -1,0 +1,50 @@
+id: "RG-001"
+title: "<Tell me what must be qualified before it can proceed.>"
+record_type: qualification_gate
+status: HOLD
+evidence_class: E0
+provenance: conversation
+created: "<Tell me the date this gate was drafted.>"
+updated: "<Tell me the date this gate was last changed.>"
+related_ids: []
+
+scope:
+  release_or_change: "<Tell me the exact release, change, or component under review.>"
+  environment: "<Tell me where it must work.>"
+  behaviors: "<Tell me which behaviors are in scope.>"
+
+preconditions:
+  - "<Tell me what must exist before evaluation starts.>"
+
+evidence_inputs:
+  - artifact: "<Name a test result, report, record, or log to inspect.>"
+    location: "<Tell me where the artifact is.>"
+    evidence_class: E1
+    limitation: "<Tell me what this artifact cannot prove.>"
+
+acceptance_criteria:
+  - criterion: "<Tell me an observable condition that must pass.>"
+    verification: "<Tell me how an independent reviewer can check it.>"
+    mandatory: true
+
+negative_criteria:
+  - "<Tell me a failure or unsafe result that must block acceptance.>"
+
+independent_review:
+  evaluator: "<Tell me who or what will evaluate the evidence independently.>"
+  completed: false
+
+decision:
+  outcome: HOLD
+  reason: "<Tell me which evidence, check, or approval is still missing.>"
+  decided_by: "<Tell me who has authority to make this decision.>"
+  date: "<Tell me when the decision was made.>"
+
+reproducibility:
+  instructions: "<Tell me how another reviewer can rerun these checks.>"
+  commands:
+    - "<Give a precise command, or leave the list empty until known.>"
+
+next_action:
+  action: "<Tell me the smallest step needed to move this gate forward.>"
+  owner: "<Tell me who is responsible.>"
