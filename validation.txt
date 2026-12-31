@@ -1,0 +1,7 @@
+Validation commands (run from this package root):
+
+- `python3 scripts/validate.py`
+- `python3 scripts/validate.py --project /path/to/project`
+- `ruby -e 'require "yaml"; Dir.glob("examples/*.yaml").each { |f| YAML.parse_file(f) }'` (when Ruby and its YAML library are available)
+
+The validator checks skill manifests, mapped references, record template metadata and IDs, catalog coverage, JSON schemas, conversational YAML example coverage, starter canonical directories, and project state fields. Project mode also verifies indexed record paths exist within the project root. These are structural checks, not proof of evidence quality, system security, or product behavior.

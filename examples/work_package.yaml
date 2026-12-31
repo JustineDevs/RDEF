@@ -1,0 +1,41 @@
+id: "WP-001"
+title: "<Tell me the work package in a few words.>"
+record_type: work_package
+status: draft
+evidence_class: E0
+provenance: conversation
+created: "<Tell me the date this work was proposed.>"
+updated: "<Tell me the date this record was last changed.>"
+related_ids: []
+owner: "<Tell me who is responsible, or use unassigned.>"
+
+objective: "<Tell me the result this work should produce.>"
+
+inputs_and_constraints:
+  - "<Tell me what this work depends on or must respect.>"
+
+dependencies:
+  - id: "<Give a prerequisite record or task ID, or leave the list empty.>"
+    status: "<Tell me whether it is ready, blocked, or complete.>"
+
+steps:
+  - id: step-1
+    action: "<Tell me the first concrete action.>"
+    owner: "<Tell me who will do it.>"
+    deliverable: "<Tell me what artifact or result should exist.>"
+    status: pending
+
+acceptance_criteria:
+  - criterion: "<Tell me an observable condition that proves the work is done.>"
+    verification: "<Tell me the command, review, or test that checks it.>"
+
+risks:
+  - risk: "<Tell me what could block or harm this work.>"
+    mitigation: "<Tell me how to reduce that risk.>"
+
+limitations:
+  - "<Tell me what this work will not prove or complete.>"
+
+next_action:
+  action: "<Tell me the next action that is ready to start.>"
+  owner: "<Tell me who will start it.>"

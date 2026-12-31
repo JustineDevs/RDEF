@@ -1,0 +1,26 @@
+id: WP-001
+title: "<Tell me the outcome and scope of this plan.>"
+record_type: master_plan
+status: draft
+provenance: repository
+evidence_class: E0
+created: "<Tell me the creation date.>"
+updated: "<Tell me the latest planning date.>"
+owner: "<Tell me who owns this plan.>"
+related_ids: []
+canonical_path: "docs/planning/work-packages/WP-001-master-plan.md"
+
+objectives: []
+work_packages:
+  - id: WP-002
+    deliverable: "<Tell me the concrete outcome of this work package.>"
+    owner: "<Tell me who is responsible.>"
+    dependencies: []
+    acceptance: "<Tell me the observable completion condition.>"
+    verification: "<Tell me the check and evidence artifact.>"
+    status: draft
+risks: []
+approval_boundaries: []
+next_ready_action: "<Tell me the highest-priority action with satisfied dependencies.>"
+unknown_estimates: []
+revision_history: []

@@ -1,0 +1,26 @@
+id: FV-001
+title: "<Tell me the problem and intended outcome.>"
+record_type: vision
+status: draft
+provenance: conversation
+evidence_class: E0
+created: "<Tell me the creation date.>"
+updated: "<Tell me the latest review date.>"
+owner: "<Tell me who owns this vision.>"
+related_ids: []
+canonical_path: "docs/vision/FV-001-example.md"
+
+problem: "<Tell me who has the problem and how it affects them.>"
+audience: "<Tell me who uses or is affected by the outcome.>"
+objectives:
+  - outcome: "<Tell me what should improve.>"
+    measure: "<Tell me the unit and how to measure it.>"
+    baseline: "<Tell me the current measured state or mark unknown.>"
+    target: "<Tell me the desired outcome and why.>"
+constraints: []
+non_goals: []
+assumptions: []
+open_questions: []
+authority: "<Tell me who decides scope and approvals.>"
+next_action: "<Tell me what should be clarified next.>"
+revision_history: []

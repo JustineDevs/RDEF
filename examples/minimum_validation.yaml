@@ -1,0 +1,23 @@
+id: MV-001
+title: "<Tell me the smallest user-visible outcome to validate.>"
+record_type: minimum_validation
+status: draft
+provenance: repository
+evidence_class: E0
+created: "<Tell me the creation date.>"
+updated: "<Tell me the latest review date.>"
+owner: "<Tell me who owns validation.>"
+related_ids: []
+canonical_path: "docs/validation/minimum/MV-001-example.md"
+
+boundary: "<Tell me exactly which component and environment are covered.>"
+preconditions: []
+criteria:
+  - id: VS-001
+    action: "<Tell me the action to perform.>"
+    expected: "<Tell me the result a user or observer can verify.>"
+    negative_case: "<Tell me the failure or recovery behavior to check.>"
+    evidence_needed: "<Tell me what artifact or observation to record.>"
+limitations: []
+next_action: "<Tell me what remains before validation is complete.>"
+revision_history: []

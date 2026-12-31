@@ -1,0 +1,41 @@
+version: 1
+name: "<Tell me what work this plan coordinates.>"
+visibility: internal
+mode: human-approved
+authority_source: "<Tell me which project policy defines decision authority.>"
+
+execution:
+  dependency_aware: true
+  continue_on_noncritical_blocker: false
+  max_parallel_tasks: 1
+  checkpoint_after_each_task: true
+  preserve_failed_experiments: true
+  require_fresh_evidence_for_acceptance: true
+
+approval_required_for:
+  - "<Tell me which changes require a person to approve them.>"
+
+never_do:
+  - "<Tell me an action automation must not take.>"
+
+selection:
+  order:
+    - unblock_required_dependencies
+    - reduce_critical_risks
+    - complete_ready_validation
+    - implement_approved_work
+    - update_records
+  stop_when:
+    - no_eligible_work_remains
+    - approval_is_required
+    - a_critical_blocker_is_found
+    - acceptance_criteria_are_met
+
+work_queue:
+  - id: "<Give the next task a stable ID.>"
+    title: "<Tell me the next task to do.>"
+    status: ready
+    depends_on: []
+    completion_evidence: "<Tell me what must be observed to call this done.>"
+
+current_focus: "<Tell me which task should be selected first and why.>"
