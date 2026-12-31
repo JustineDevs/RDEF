@@ -1,0 +1,26 @@
+id: VS-001
+title: "<Tell me the scenario to verify.>"
+record_type: validation_scenario
+status: draft
+provenance: repository
+evidence_class: E0
+created: "<Tell me the creation date.>"
+updated: "<Tell me the latest execution date.>"
+owner: "<Tell me who owns or runs this scenario.>"
+related_ids: [PDR-001]
+canonical_path: "validation/scenarios/VS-001-example.md"
+
+requirement: "<Tell me which requirement this scenario covers.>"
+environment: "<Tell me the source revision, platform, and configuration.>"
+preconditions: []
+steps:
+  - action: "<Tell me the exact action or input.>"
+    expected: "<Tell me the expected observable result.>"
+result:
+  status: not_run
+  observed: "<Record actual behavior only after running.>"
+  command: "<Give the exact command or procedure.>"
+  artifact: "<Tell me where the result is recorded.>"
+limitations: []
+next_action: "<Tell me the next action.>"
+revision_history: []

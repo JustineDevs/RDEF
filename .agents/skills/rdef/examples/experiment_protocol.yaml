@@ -1,0 +1,48 @@
+id: "EXP-001"
+title: "<Tell me what you want to test.>"
+record_type: experiment_protocol
+status: proposed
+evidence_class: E0
+provenance: conversation
+created: "<Tell me the date this protocol was drafted.>"
+updated: "<Tell me the date this protocol was last changed.>"
+related_ids: []
+
+question: "<Tell me the specific question this experiment should answer.>"
+hypothesis: "<Tell me what you expect to happen and why.>"
+falsification_condition: "<Tell me what result would show the hypothesis is wrong.>"
+
+scope:
+  target: "<Tell me the exact behavior or component being tested.>"
+  excluded: "<Tell me what this experiment will not evaluate.>"
+
+inputs:
+  - name: "<Name a dataset, fixture, configuration, or test input.>"
+    source: "<Tell me where it comes from.>"
+    synthetic_or_real: "<Tell me whether this input is synthetic or real.>"
+
+environment:
+  system: "<Tell me the operating system or target environment.>"
+  version_or_revision: "<Tell me the version or source revision.>"
+  setup: "<Tell me what must be configured before running the test.>"
+
+procedure:
+  - step: "<Tell me one reproducible action to perform.>"
+    command: "<Give the exact command, or use not_applicable.>"
+
+measurements:
+  - name: "<Name the observable result.>"
+    method: "<Tell me how it will be measured.>"
+    expected: "<Tell me the expected result or range.>"
+
+results:
+  status: not_run
+  observed: "<Record what actually happened after the experiment runs.>"
+  artifact_location: "<Tell me where logs or output are stored.>"
+  exit_status: null
+
+threats_to_validity:
+  - "<Tell me what could make the result misleading.>"
+
+conclusion: "<Summarize only what the observed evidence supports.>"
+next_action: "<Tell me what to do based on the result.>"

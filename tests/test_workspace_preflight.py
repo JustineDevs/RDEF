@@ -43,6 +43,17 @@ class WorkspacePreflightTests(unittest.TestCase):
             self.assertFalse(report["project_initialized"])
             self.assertEqual(report["skill_installations"], [".agents/skills/rdef/SKILL.md"])
 
+    def test_repository_source_tree_is_not_an_agent_install(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "skills/rdef/SKILL.md"
+            source.parent.mkdir(parents=True)
+            source.write_text("---\nname: rdef\n---\n", encoding="utf-8")
+            code, report = run_preflight(root)
+            self.assertEqual(code, 0)
+            self.assertEqual(report["status"], "uninitialized")
+            self.assertEqual(report["skill_installations"], [])
+
     def test_initialized_workspace_reuses_existing_record(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

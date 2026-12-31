@@ -1,0 +1,27 @@
+id: SEC-001
+title: "<Tell me which security boundary or risk to assess.>"
+record_type: security_assessment
+status: draft
+provenance: repository
+evidence_class: E0
+created: "<Tell me the assessment date.>"
+updated: "<Tell me the latest review date.>"
+owner: "<Tell me who owns this assessment.>"
+related_ids: []
+canonical_path: "docs/security/SEC-001-example.md"
+
+scope: "<Tell me the component, version, environment, and excluded areas.>"
+assets: []
+actors_and_trust_boundaries: []
+threats:
+  - threat: "<Tell me one abuse case and its impact.>"
+    preconditions: "<Tell me what an attacker or failure would need.>"
+    likelihood_rationale: "<Explain what evidence supports likelihood.>"
+    controls: []
+    verification: "<Tell me the test or inspection that checks controls.>"
+    residual_risk: "<Tell me what remains after controls.>"
+secrets_privacy_and_egress: "<Tell me how sensitive data and external access are controlled.>"
+incident_recovery: "<Tell me how to detect, contain, recover, and retest.>"
+critical_blockers: []
+next_action: "<Tell me the next security check or mitigation.>"
+revision_history: []

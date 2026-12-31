@@ -1,0 +1,25 @@
+id: R001
+title: "<Tell me the implementation milestone or release.>"
+record_type: implementation_release
+status: proposed
+provenance: repository
+evidence_class: E0
+created: "<Tell me the date proposed.>"
+updated: "<Tell me the latest update date.>"
+owner: "<Tell me who owns the change.>"
+related_ids: [WP-001, QA-001, RG-001]
+canonical_path: "docs/releases/R001-example.md"
+
+source_revision: "<Tell me the immutable source revision.>"
+changes: []
+compatibility_and_migrations: "<Tell me impacts or mark not applicable with a reason.>"
+checks:
+  - command: "<Give the exact command.>"
+    status: not_run
+    exit_status: null
+    artifact: "<Tell me where the output is recorded.>"
+security_and_rollback: "<Tell me risk changes, approvals, migration, and rollback.>"
+limitations: []
+release_authorized: false
+next_action: "<Tell me the next check or approval required.>"
+revision_history: []

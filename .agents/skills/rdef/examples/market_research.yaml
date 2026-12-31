@@ -1,0 +1,30 @@
+id: MR-001
+title: "<Tell me which user group and decision this research concerns.>"
+record_type: market_research
+status: draft
+provenance: external
+evidence_class: E0
+created: "<Tell me the creation date.>"
+updated: "<Tell me the latest review date.>"
+owner: "<Tell me who owns this research.>"
+related_ids: []
+canonical_path: "docs/research/market/MR-001-example.md"
+
+scope:
+  segment: "<Tell me which people or organizations are in scope.>"
+  geography: "<Tell me which region is in scope.>"
+  time_horizon: "<Tell me the period being studied.>"
+method: "<Tell me how you collected evidence and from whom.>"
+consent_and_privacy: "<Tell me how participant consent and data are handled.>"
+observations:
+  - claim: "<State an observed result or label it a hypothesis.>"
+    source_date: "<Tell me the source and date.>"
+    evidence_class: E0
+    limitation: "<Tell me the sampling or measurement limitation.>"
+market_size:
+  estimate: null
+  unit: "<Tell me the unit and method, or mark unknown.>"
+  assumptions: []
+  sensitivity: "<Tell me what changes the estimate.>"
+next_validation: "<Tell me the next test and what evidence would support it.>"
+revision_history: []

@@ -1,0 +1,29 @@
+id: CR-001
+title: "<Tell me which candidate you want evaluated and for what use.>"
+record_type: candidate_evaluation
+status: draft
+provenance: external
+evidence_class: E0
+created: "<Tell me the creation date.>"
+updated: "<Tell me the latest review date.>"
+owner: "<Tell me who owns the evaluation.>"
+related_ids: []
+canonical_path: "docs/candidates/registry/CR-001-example.md"
+
+identity:
+  source_url: "<Give the canonical source URL.>"
+  revision: "<Tell me the immutable revision or mark unknown.>"
+  license: "<Tell me the verified license or mark unknown.>"
+requirements:
+  - "<Tell me one requirement and how to verify it.>"
+criteria:
+  - name: security
+    weight: "<Tell me the documented weight.>"
+    score: null
+    evidence: "<Give the evidence locator or mark unavailable.>"
+    limitation: "<Tell me what remains unverified.>"
+blockers: []
+recommendation: PENDING
+approval: "<Tell me what review or approval is required.>"
+next_action: "<Tell me the smallest next investigation.>"
+revision_history: []

@@ -1,0 +1,22 @@
+id: RQ-001
+title: "<Tell me the specific question to answer.>"
+record_type: research_question
+status: identified
+provenance: conversation
+evidence_class: E0
+created: "<Tell me the creation date.>"
+updated: "<Tell me the latest review date.>"
+owner: "<Tell me who owns this question.>"
+related_ids: []
+canonical_path: "docs/research/questions/RQ-001-example.md"
+
+decision_impact: "<Tell me which decision depends on the answer.>"
+scope:
+  included: "<Tell me which system, population, and time period are in scope.>"
+  excluded: "<Tell me what is out of scope.>"
+method: "<Tell me how to investigate it and which sources to use.>"
+closure_criteria: "<Tell me what evidence would answer the question.>"
+answer: "<Tell me the evidence-supported answer, or leave unresolved.>"
+limitations: []
+next_action: "<Tell me the next action, owner, and expected evidence.>"
+revision_history: []

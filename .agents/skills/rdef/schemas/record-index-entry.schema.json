@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rdef:record-index-entry.schema.json",
+  "title": "RDEF project-state record index entry",
+  "type": "object",
+  "required": ["id", "status"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Z]+-[A-Z0-9-]+$|^R[0-9]{3,}$"},
+    "title": {"type": "string"},
+    "type": {"type": "string"},
+    "status": {"type": "string", "minLength": 1},
+    "path": {"type": "string", "minLength": 1},
+    "canonical_path": {"type": "string", "minLength": 1},
+    "owner": {"type": "string"},
+    "evidence_class": {"enum": ["E0", "E1", "E2", "E3", "E4", "E5", "E6"]},
+    "blocker": {"type": "string"}
+  },
+  "anyOf": [{"required": ["path"]}, {"required": ["canonical_path"]}],
+  "additionalProperties": true
+}

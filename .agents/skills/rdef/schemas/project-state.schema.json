@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rdef:project-state.schema.json",
+  "title": "RDEF project state index",
+  "description": "A lightweight index of project scope, active records, evidence, blockers, gates, and next action. Individual records remain canonical for their claims.",
+  "type": "object",
+  "required": ["version", "project", "phase", "next_action", "release_decision"],
+  "properties": {
+    "version": {"const": 1},
+    "project": {"type": "string", "minLength": 1},
+    "summary": {"type": ["string", "null"]},
+    "phase": {"type": "string", "minLength": 1},
+    "status": {"enum": ["identified", "draft", "in_progress", "partial", "blocked", "hold", "verified", "released"]},
+    "updated": {"type": ["string", "null"], "format": "date"},
+    "release": {"type": ["string", "null"]},
+    "objectives": {"type": "array", "items": {"type": "string"}},
+    "constraints": {"type": "array", "items": {"type": "string"}},
+    "active_records": {"type": "array", "items": {"$ref": "record-index-entry.schema.json"}},
+    "records": {"type": "array", "items": {"$ref": "record-index-entry.schema.json"}},
+    "work_packages": {"type": "array", "items": {"$ref": "record-index-entry.schema.json"}},
+    "evidence": {"type": "array", "items": {"type": "object"}},
+    "blockers": {"type": "array", "items": {"type": ["string", "object"]}},
+    "release_gates": {"type": "array", "items": {"$ref": "record-index-entry.schema.json"}},
+    "next_action": {
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {
+          "type": "object",
+          "required": ["action"],
+          "properties": {
+            "action": {"type": "string", "minLength": 1},
+            "owner": {"type": "string"},
+            "evidence_needed": {"type": "string"},
+            "dependency": {"type": "string"}
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "release_decision": {"enum": ["HOLD", "PASS"]}
+  },
+  "additionalProperties": true
+}

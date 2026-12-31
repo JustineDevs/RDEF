@@ -1,0 +1,26 @@
+id: HYP-001
+title: "<Tell me the assumption you want to test.>"
+record_type: hypothesis
+status: proposed
+provenance: conversation
+evidence_class: E0
+created: "<Tell me the creation date.>"
+updated: "<Tell me the latest review date.>"
+owner: "<Tell me who owns this hypothesis.>"
+related_ids: []
+canonical_path: "docs/research/hypotheses/HYP-001-example.md"
+
+statement: "<Tell me a measurable prediction that could be disproved.>"
+rationale: "<Tell me why you currently believe this.>"
+impact_if_false: "<Tell me what decision changes if this is wrong.>"
+test:
+  method: "<Tell me how to test the prediction.>"
+  baseline: "<Tell me what result or alternative to compare against.>"
+  falsification_condition: "<Tell me which observation would disprove it.>"
+evidence:
+  - observation: "<Record an observed result, or say not tested.>"
+    source: "<Tell me where the evidence is.>"
+    limitation: "<Tell me what it cannot establish.>"
+disposition: unresolved
+next_action: "<Tell me the next test or decision.>"
+revision_history: []

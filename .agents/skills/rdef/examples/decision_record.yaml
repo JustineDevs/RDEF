@@ -1,0 +1,48 @@
+id: "ADR-001"
+title: "<Tell me the decision you need to make.>"
+record_type: architecture_decision
+status: proposed
+evidence_class: E0
+provenance: conversation
+created: "<Tell me the date this decision was drafted.>"
+updated: "<Tell me the date this decision was last changed.>"
+related_ids: []
+
+context: "<Tell me what situation or problem led to this decision.>"
+
+scope:
+  applies_to: "<Tell me which system, feature, or team this decision covers.>"
+  does_not_apply_to: "<Tell me what this decision will not change.>"
+
+requirements:
+  - "<Tell me a need this decision must satisfy.>"
+
+options:
+  - name: "<Name one option, including the option to do nothing.>"
+    benefits:
+      - "<Tell me what this option does well.>"
+    costs_or_risks:
+      - "<Tell me what could go wrong or become harder.>"
+    evidence: "<Point me to the evidence for this option, or say unknown.>"
+
+decision: "<State the selected option, or use PENDING until evidence is sufficient.>"
+rationale: "<Explain how the selected option meets the requirements.>"
+consequences:
+  positive:
+    - "<Tell me an expected benefit.>"
+  negative:
+    - "<Tell me a tradeoff or new responsibility.>"
+
+approval:
+  required: true
+  status: pending
+  approver: "<Tell me who must approve this decision.>"
+
+next_action:
+  action: "<Tell me what needs to happen before this decision is final.>"
+  owner: "<Tell me who will do it.>"
+
+revision_history:
+  - date: "<Tell me when this change was made.>"
+    actor: "<Tell me who made the change.>"
+    change: "<Tell me what changed and why.>"

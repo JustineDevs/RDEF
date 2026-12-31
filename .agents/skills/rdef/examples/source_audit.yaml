@@ -1,0 +1,28 @@
+id: SA-001
+title: "<Tell me which source implementation to inspect.>"
+record_type: source_audit
+status: draft
+provenance: external
+evidence_class: E0
+created: "<Tell me the creation date.>"
+updated: "<Tell me the latest audit date.>"
+owner: "<Tell me who owns the audit.>"
+related_ids: []
+canonical_path: "docs/candidates/source-audits/SA-001-example.md"
+
+source:
+  url: "<Give the canonical source URL.>"
+  revision: "<Tell me the inspected commit or tag, or mark unavailable.>"
+  license: "<Give verified license evidence or mark unknown.>"
+  inspected_on: "<Tell me when the source was inspected.>"
+findings:
+  - claim: "<Tell me one source-level finding.>"
+    file_and_line: "<Give the inspected path and line.>"
+    observation: "<Describe what you observed.>"
+    evidence_class: E1
+    limitation: "<Tell me what the inspection did not prove.>"
+security_and_operations: "<Tell me about trust boundaries, privileges, dependencies, failures, and recovery.>"
+commands_run: []
+recommendation: PENDING
+next_action: "<Tell me what must be verified before deciding.>"
+revision_history: []

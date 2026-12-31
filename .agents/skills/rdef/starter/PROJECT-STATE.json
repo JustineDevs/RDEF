@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "project": "UNINITIALIZED",
+  "summary": "Replace with a concise, confirmed project description.",
+  "phase": "vision",
+  "status": "draft",
+  "updated": null,
+  "release": null,
+  "objectives": [],
+  "constraints": [],
+  "active_records": [],
+  "work_packages": [],
+  "evidence": [],
+  "blockers": [],
+  "release_gates": [],
+  "next_action": {
+    "action": "Establish and record the project vision.",
+    "owner": "unassigned",
+    "evidence_needed": "A reviewed FV record linked from project state."
+  },
+  "release_decision": "HOLD"
+}

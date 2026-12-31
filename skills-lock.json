@@ -1,0 +1,13 @@
+{
+  "skills": {
+    "rdef": {
+      "commit": "1f37c7625defd250fe1690cb88df1fda25a746f9",
+      "computedHash": "3b04fb9bd7cb3cd2a33c456176a098098db09d339bbbafebf593a757e020ae97",
+      "installMode": "copy",
+      "skillPath": "skills/rdef/SKILL.md",
+      "source": "JustineDevs/RDEF",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

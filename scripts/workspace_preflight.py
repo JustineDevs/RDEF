@@ -61,7 +61,7 @@ def main() -> int:
     skill_candidates = (
         ".agents/skills/rdef/SKILL.md", ".claude/skills/rdef/SKILL.md",
         ".cursor/skills/rdef/SKILL.md", ".github/skills/rdef/SKILL.md",
-        ".codex/skills/rdef/SKILL.md", "skills/rdef/SKILL.md",
+        ".codex/skills/rdef/SKILL.md",
     )
     skill_installations = [relative for relative in skill_candidates if (root / relative).is_file()]
     records = sorted(iter_records(root))
